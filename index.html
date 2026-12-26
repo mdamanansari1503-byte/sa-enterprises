@@ -12,8 +12,8 @@
 <style>
 /* layout: showroom at night; glass top bar, lit hero, category tiles, product stage cards, phone dock */
 :root{--bg:#0e0c0a;--card:#1a1612;--fg:#f7f1e6;--mut:#ada18d;--gold:#e9b949;--gold2:#ffdf8e;--line:#342c21;--wa:#127c46;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font:16px/1.55 'Mukta',sans-serif;touch-action:manipulation}
-.w{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;touch-action:pan-x pan-y}body{background:var(--bg);color:var(--fg);font:16px/1.55 'Mukta',sans-serif;touch-action:pan-x pan-y}
+.w{width:100%;max-width:100%;margin:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:'Playfair Display','Mukta',serif;line-height:1.25;margin:0}a{color:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(14,12,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
@@ -40,7 +40,7 @@ article:hover{transform:translateY(-5px);border-color:var(--gold)}
 .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}.info small{color:var(--mut)}.info h3{font-size:1.2rem}
 .price{font-weight:600;font-size:1.6rem;color:var(--gold2);font-variant-numeric:tabular-nums}.info .btn{margin-top:auto}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0;list-style:none;counter-reset:s}
-.steps li{border-top:2px solid var(--gold);padding-top:10px;counter-increment:s}.steps li::before{content:counter(s);font:800 1.6rem 'Playfair Display',serif;color:var(--gold);display:block}
+.steps li{border-top:2px solid var(--gold);padding-top:10px;counter-increment:s;font-size:.88rem;line-height:1.45}.steps li::before{content:counter(s);font:800 1.3rem 'Playfair Display',serif;color:var(--gold);display:block}
 footer{border-top:1px solid var(--line);padding-block:32px;color:var(--mut)}footer h2{color:var(--fg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .lang{margin-left:auto;background:none;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:600 14px 'Mukta',sans-serif;cursor:pointer}
@@ -99,7 +99,7 @@ const FALLBACK_IMG="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 let ITEMS=[];
 let at=0,z=1,homeY=0,inside=false,cur="Sab";
-let lang="hi";try{if(localStorage.getItem("lang")==="en")lang="en"}catch(e){}
+let lang="en";try{if(localStorage.getItem("lang")==="hi")lang="hi"}catch(e){}
 
 const HI_CAT={"Sab":"सब","Furniture":"फर्नीचर","Electronics":"इलेक्ट्रॉनिक्स"};
 const trCat=c=>lang==="hi"?(HI_CAT[c]||c):c;
@@ -252,5 +252,8 @@ const installBtn=document.getElementById("installBtn");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
 installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true};
 window.addEventListener("appinstalled",()=>{installBtn.hidden=true});
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+window.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 </script>
 </body></html>
