@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi-Latn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style>
 <title>SA Enterprises</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -12,7 +12,7 @@
 <style>
 /* layout: showroom at night; glass top bar, lit hero, category tiles, product stage cards, phone dock */
 :root{--bg:#0e0c0a;--card:#1a1612;--fg:#f7f1e6;--mut:#ada18d;--gold:#e9b949;--gold2:#ffdf8e;--line:#342c21;--wa:#127c46;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font:16px/1.55 'Mukta',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--fg);font:16px/1.55 'Mukta',sans-serif;touch-action:manipulation}
 .w{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:'Playfair Display','Mukta',serif;line-height:1.25;margin:0}a{color:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(14,12,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -75,7 +75,7 @@ h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;backg
 </style>
 </head>
 <body>
-<div class="top"><div class="w"><span class="brand"><b>SA</b> Enterprises</span><button class="lang" id="lang" type="button">English</button></div></div>
+<div class="top"><div class="w"><span class="brand"><b>SA</b> Enterprises</span><div class="row" style="margin-left:auto;align-items:center"><button class="btn" id="installBtn" type="button" style="padding:7px 14px;font-size:13px" hidden>⬇ App Install</button><button class="lang" id="lang" type="button" style="margin-left:0">English</button></div></div></div>
 <header class="hero"><div class="w"><div><h1>Ghar sajao,<br><em>SA ke saath.</em></h1><p>Furniture aur electronics ek hi dukaan pe. Silounja, Bodh Gaya.</p><div class="row"><a class="btn" href="#shop">Products dekho</a><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/919162889336?text=Namaste%2C%20mujhe%20aapki%20dukaan%20ke%20baare%20me%20poochna%20hai">Owner se baat karo</a></div></div>
 <img class="himg" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80" alt="Bedroom furniture"></div></header>
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
@@ -247,5 +247,10 @@ async function loadProducts(){
 setLang(lang);
 loadProducts();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+let deferredPrompt=null;
+const installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
+installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true};
+window.addEventListener("appinstalled",()=>{installBtn.hidden=true});
 </script>
 </body></html>
